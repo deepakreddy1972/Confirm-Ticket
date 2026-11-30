@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConfirmTicket | Book Your Experience</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">CT</span><span>ConfirmTicket</span></a>
+    <nav><a href="#events">Events</a><a href="#my-bookings">My Bookings</a></nav>
+    <div id="account-area"><button class="btn btn-outline" id="open-auth">Login / Register</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR EVENT. YOUR SEAT. CONFIRMED.</p>
+        <h1>Make memories.<br><span>We'll handle the tickets.</span></h1>
+        <p>Discover events, reserve your seats, and keep your bookings together in one place.</p>
+        <a class="btn btn-primary" href="#events">Explore Events</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="ticket-shape"><span>ADMIT ONE</span><strong>CT</strong><small>GOOD TIMES AHEAD</small></div></div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT EXPERIENCE</p><h2>Upcoming Events</h2></div><button class="btn btn-outline" id="refresh-events">Refresh</button></div>
+      <p id="events-message" class="message">Loading events from ConfirmTicket database…</p>
+      <div id="events-grid" class="events-grid"></div>
+    </section>
+
+    <section class="section bookings-section" id="my-bookings">
+      <div class="section-heading"><div><p class="eyebrow">ALL IN ONE PLACE</p><h2>My Bookings</h2></div><button class="btn btn-outline" id="refresh-bookings">Refresh</button></div>
+      <p id="bookings-message" class="message">Login to see your booking history.</p>
+      <div id="bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <footer><strong>ConfirmTicket</strong><span>Simple, secure event ticket booking.</span><small>Student project demonstration · Payments are recorded as demo UPI payments; no real money is collected.</small></footer>
+
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="auth-modal" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME TO CONFIRMTICKET</p><h2 id="auth-title">Login to your account</h2>
+      <div class="tabs"><button class="tab active" id="login-tab">Login</button><button class="tab" id="signup-tab">Create account</button></div>
+      <form id="auth-form">
+        <label id="name-wrap" class="hidden">Full name<input id="full-name" autocomplete="name" placeholder="Your full name"></label>
+        <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label id="phone-wrap" class="hidden">Phone number<input id="phone" type="tel" placeholder="Phone number"></label>
+        <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary full" id="auth-submit" type="submit">Login</button>
+      </form>
+      <p id="auth-message" class="message"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="booking-modal" aria-label="Close">×</button>
+      <p class="eyebrow">RESERVE YOUR SEATS</p><h2 id="booking-event-name">Book tickets</h2>
+      <p id="booking-event-detail" class="muted"></p>
+      <form id="booking-form">
+        <input type="hidden" id="booking-event-id">
+        <label>Number of tickets<input id="ticket-count" type="number" min="1" max="10" value="1" required></label>
+        <p class="total-line">Estimated total <strong id="booking-total">₹0.00</strong></p>
+        <button class="btn btn-primary full" type="submit" id="confirm-booking">Confirm Booking</button>
+      </form>
+      <p id="booking-message" class="message"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
